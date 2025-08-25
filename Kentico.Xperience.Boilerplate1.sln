@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Kentico.Xperience.Boilerplate1", "Kentico.Xperience.Boilerplate1\Kentico.Xperience.Boilerplate1.csproj", "{5039E7CF-139D-43BE-A847-74E63E7D9FB8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Kentico.Xperience.Entities", "Kentico.Xperience.Entities\Kentico.Xperience.Entities.csproj", "{8954F713-37A4-4AE1-99E9-EE27D360E34B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5039E7CF-139D-43BE-A847-74E63E7D9FB8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5039E7CF-139D-43BE-A847-74E63E7D9FB8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5039E7CF-139D-43BE-A847-74E63E7D9FB8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5039E7CF-139D-43BE-A847-74E63E7D9FB8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8954F713-37A4-4AE1-99E9-EE27D360E34B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8954F713-37A4-4AE1-99E9-EE27D360E34B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8954F713-37A4-4AE1-99E9-EE27D360E34B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8954F713-37A4-4AE1-99E9-EE27D360E34B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

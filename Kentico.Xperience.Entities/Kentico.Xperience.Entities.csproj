@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net9.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Kentico.Xperience.Core" Version="30.6.1" />
+        <AssemblyAttribute Include="CMS.AssemblyDiscoverableAttribute">
+        </AssemblyAttribute>
+    </ItemGroup>
+
+</Project>

@@ -1,0 +1,13 @@
+﻿@using Kentico.Xperience.Boilerplate1.Features.LandingPages
+@using Kentico.PageBuilder.Web.Mvc
+@model TemplateViewModel
+
+@{
+    var templateModel = Model.GetTemplateModel<LandingPageViewModel>();
+}
+<!DOCTYPE html>
+
+<h3>@templateModel.Message</h3>
+
+
+<editable-area area-identifier="areaMain" />

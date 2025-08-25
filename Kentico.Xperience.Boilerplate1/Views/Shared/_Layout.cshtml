@@ -1,0 +1,521 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="UTF-8" />
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="author" content="Kentico software s.r.o.">
+    <page-builder-styles></page-builder-styles>
+    <title>Xperience Kickstart</title>
+    <!-- Removed Tailwind CDN and config, replaced with pure CSS -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #0f172a;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .min-h-screen {
+            min-height: 100vh;
+        }
+
+        .premium-gradient {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #f1f5f9 100%);
+            animation: gradientShift 20s ease-in-out infinite;
+        }
+
+ 
+
+        /* Header Styles */
+        header {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(229, 231, 235, 0.5);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 32px 0;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo-icon {
+            position: relative;
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #1e40af, #dc2626);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: float 6s ease-in-out infinite, glow 3s ease-in-out infinite alternate;
+        }
+
+        .logo-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            width: 16px;
+            height: 16px;
+            background: #dc2626;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .main-title {
+            font-size: 32px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #1e40af, #dc2626);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 0;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        .enterprise-badge {
+            padding: 8px 16px;
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+            border-radius: 24px;
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            animation: shimmer 3s infinite;
+        }
+
+        /* Main Content */
+        main {
+            padding: 64px 0;
+        }
+
+        .hero-section {
+            text-align: center;
+            margin-bottom: 80px;
+            animation: fadeIn 1s ease-out forwards;
+            animation-delay: 0.2s;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #fef2f2;
+            color: #dc2626;
+            padding: 8px 16px;
+            border-radius: 24px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 32px;
+            border: 1px solid #fecaca;
+        }
+
+        .hero-title {
+            font-size: 96px;
+            font-weight: bold;
+            color: #111827;
+            margin-bottom: 32px;
+            line-height: 1.1;
+        }
+
+        .hero-title .gradient-text {
+            background: linear-gradient(135deg, #1e40af, #dc2626);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            font-size: 20px;
+            color: #6b7280;
+            max-width: 768px;
+            margin: 0 auto 48px;
+            line-height: 1.6;
+        }
+
+        /* Main Card */
+        .main-card-container {
+            margin-bottom: 80px;
+            animation: fadeIn 1s ease-out forwards;
+            animation-delay: 0.4s;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .main-card {
+            max-width: 1152px;
+            margin: 0 auto;
+            border: 2px solid #fecaca;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(4px);
+            border-radius: 16px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            position: relative;
+            transition: all 0.5s ease;
+        }
+
+        .main-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            border-color: #f87171;
+        }
+
+        .main-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(254, 242, 242, 0.5), transparent, rgba(239, 246, 255, 0.5));
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            border-radius: 16px;
+        }
+
+        .main-card:hover::before {
+            opacity: 1;
+        }
+
+        .card-header {
+            text-align: center;
+            padding: 48px 0 32px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .card-icon {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #1e40af, #dc2626);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .card-icon-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            width: 24px;
+            height: 24px;
+            background: #dc2626;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-title {
+            font-size: 36px;
+            font-weight: bold;
+            color: #111827;
+            margin-bottom: 16px;
+        }
+
+        .card-description {
+            font-size: 20px;
+            color: #6b7280;
+            max-width: 512px;
+            margin: 0 auto;
+        }
+
+        .card-content {
+            padding: 48px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .render-body-container {
+            background: linear-gradient(135deg, #f9fafb, #f3f4f6);
+            border-radius: 16px;
+            padding: 48px;
+            border: 2px dashed #fca5a5;
+            min-height: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .render-body-container::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(254, 242, 242, 0.5), rgba(239, 246, 255, 0.5));
+            border-radius: 16px;
+        }
+
+        .render-body-content {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(229, 231, 235, 0.5);
+            margin-top: 128px;
+        }
+
+        .footer-content {
+            padding: 48px 0;
+            text-align: center;
+            animation: fadeIn 1s ease-out forwards;
+            animation-delay: 1s;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .footer-text {
+            color: #6b7280;
+            margin-bottom: 24px;
+            font-size: 18px;
+        }
+
+        .footer-link {
+            color: #dc2626;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: #ef4444;
+            text-decoration: underline;
+        }
+
+        .footer-meta {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+            color: #6b7280;
+        }
+
+        .footer-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #dc2626;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        /* Animations */
+        @@keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @@keyframes glow {
+            from { box-shadow: 0 0 20px rgba(30, 64, 175, 0.3); }
+            to { box-shadow: 0 0 30px rgba(220, 38, 38, 0.4), 0 0 40px rgba(30, 64, 175, 0.2); }
+        }
+
+        @@keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        @@keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @@keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* SVG Icons */
+        .icon {
+            width: 28px;
+            height: 28px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .icon-sm {
+            width: 16px;
+            height: 16px;
+        }
+
+        .icon-md {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Responsive */
+        @@media (max-width: 768px) {
+        .hero-title {
+            font-size: 48px;
+        }
+
+        .header-content {
+            flex-direction: column;
+            gap: 16px;
+            text-align: center;
+        }
+
+        .footer-meta {
+            flex-direction: column;
+        }
+        }
+    </style>
+</head>
+<body>
+<div class="min-h-screen premium-gradient">
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo-icon">
+                        <svg class="icon" viewBox="0 0 24 24">
+                            <path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                        </svg>
+                        <div class="logo-badge"></div>
+                    </div>
+                    <div>
+                        <h1 class="main-title">Xperience Kickstart</h1>
+                        <p class="subtitle">Premium Development Platform</p>
+                        <vc:navigation-menu navigation-menu-code-name="MainNavigation"></vc:navigation-menu>
+                    </div>
+                </div>
+                <div class="enterprise-badge">
+                    <svg class="icon-sm" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                    </svg>
+                    Enterprise Ready
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <div class="hero-badge">
+                <svg class="icon-sm" viewBox="0 0 24 24">
+                    <path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+                </svg>
+                Introducing the Future of Development
+            </div>
+            <h2 class="hero-title">
+                Welcome to <span class="gradient-text">Excellence</span>
+            </h2>
+            <p class="hero-description">
+                Experience the pinnacle of development platforms. Where innovation meets elegance, and every line of code becomes a masterpiece of digital craftsmanship.
+            </p>
+        </div>
+
+        <!-- Main Card with RenderBody -->
+        <div class="main-card-container">
+            <div class="main-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <svg class="icon" viewBox="0 0 24 24" style="color: white;">
+                            <path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+                        </svg>
+                        <div class="card-icon-badge">
+                            <svg class="icon-sm" style="color: white;" viewBox="0 0 24 24">
+                                <path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="card-title">Your Premium Development Hub</h3>
+                    <p class="card-description">Where exceptional code meets unparalleled design. This is your canvas for digital excellence.</p>
+                </div>
+                <div class="card-content">
+                    <!-- Simplified card content to contain only RenderBody -->
+                    <div class="render-body-container">
+                        <div class="render-body-content">
+                            @RenderBody()
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <p class="footer-text">
+                        Find more information in the
+                        <a href="https://docs.kentico.com/guides/development" target="_blank" class="footer-link">
+                            Xperience by Kentico guides
+                            <svg class="icon-sm" viewBox="0 0 24 24">
+                                <path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                            </svg>
+                        </a>
+                    </p>
+                </div>
+                <div class="footer-meta">
+                    <div class="footer-meta-item">
+                        <div class="status-dot"></div>
+                        <span>© 2024 Kentico Software</span>
+                    </div>
+                    <div class="footer-meta-item">
+                        <svg class="icon-sm" style="color: #dc2626;" viewBox="0 0 24 24">
+                            <path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+                        </svg>
+                        <span>Crafted with precision for developers</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+</div>
+</body>
+<page-builder-scripts></page-builder-scripts>
+</html>
